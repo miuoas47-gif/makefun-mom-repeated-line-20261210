@@ -1,1 +1,31 @@
-IiIiRW50cnkgZm9yIG1ha2UuZnVuJ3MgIllvdXIgTW9tJ3MgTW9zdCBSZXBlYXRlZCBMaW5lIiBib3VudHkuCgpXcml0ZXMgb25lIGxpbmUgLS0gdGhlIHNlbnRlbmNlIG15IG1vbSBoYXMgcmVwZWF0ZWQgdGVuIHRob3VzYW5kIHRpbWVzIC0tCnRvICRNQUtFRlVOX09VVFBVVF9ESVIvZW50cnkudHh0IChkZWZhdWx0IC9vdXRwdXQvZW50cnkudHh0KS4KIiIiCgppbXBvcnQgb3MKCkxJTkUgPSAiRWF0IHlvdXIgcmljZSB3aGlsZSBpdCdzIGhvdCAtLSBJIGRpZG4ndCBzdGFuZCBvdmVyIGEgaG90IHN0b3ZlIGFsbCBldmVuaW5nIGZvciB5b3UgdG8gcG9rZSBhdCBpdCBsaWtlIGhvbWV3b3JrLiIKCgpkZWYgdmFsaWRhdGUobGluZSk6CiAgICAiIiJTZWxmLWNoZWNrOiB0aGUgbGluZSBtdXN0IGJlIG9uZSBsaW5lLCAxLTIwMCBjaGFycywgdmFsaWQgVVRGLTguIiIiCiAgICBhc3NlcnQgaXNpbnN0YW5jZShsaW5lLCBzdHIpCiAgICBsaW5lLmVuY29kZSgidXRmLTgiKQogICAgYXNzZXJ0IDEgPD0gbGVuKGxpbmUpIDw9IDIwMCwgImxpbmUgbXVzdCBiZSAxLTIwMCBjaGFyYWN0ZXJzIgogICAgYXNzZXJ0ICJcbiIgbm90IGluIGxpbmUgYW5kICJcciIgbm90IGluIGxpbmUsICJsaW5lIG11c3QgYmUgYSBzaW5nbGUgbGluZSIKICAgIGFzc2VydCBsaW5lLnN0cmlwKCksICJsaW5lIG11c3Qgbm90IGJlIG9ubHkgd2hpdGUgc3BhY2UiCgoKZGVmIG1haW4oKToKICAgIHZhbGlkYXRlKExJTkUpCiAgICBvdXRfZGlyID0gb3MuZW52aXJvbi5nZXQoIk1BS0VGVU5fT1VUUFVUX0RJUiIpIG9yICIvb3V0cHV0IgogICAgcGF0aCA9IG9zLnBhdGguam9pbihvdXRfZGlyLCAiZW50cnkudHh0IikKICAgIG9zLm1ha2VkaXJzKG9zLnBhdGguZGlybmFtZShwYXRoKSBvciAiLiIsIGV4aXN0X29rPVRydWUpCiAgICB3aXRoIG9wZW4ocGF0aCwgInciLCBlbmNvZGluZz0idXRmLTgiLCBuZXdsaW5lPSJcbiIpIGFzIGY6CiAgICAgICAgZi53cml0ZShMSU5FICsgIlxuIikKCgppZiBfX25hbWVfXyA9PSAiX19tYWluX18iOgogICAgbWFpbigpCg==
+"""Entry for make.fun's "Your Mom's Most Repeated Line" bounty.
+
+Writes one line -- the sentence my mom has repeated ten thousand times --
+to $MAKEFUN_OUTPUT_DIR/entry.txt (default /output/entry.txt).
+"""
+
+import os
+
+LINE = "Eat your rice while it's hot -- I didn't stand over a hot stove all evening for you to poke at it like homework."
+
+
+def validate(line):
+    """Self-check: the line must be one line, 1-200 chars, valid UTF-8."""
+    assert isinstance(line, str)
+    line.encode("utf-8")
+    assert 1 <= len(line) <= 200, "line must be 1-200 characters"
+    assert "\n" not in line and "\r" not in line, "line must be a single line"
+    assert line.strip(), "line must not be only white space"
+
+
+def main():
+    validate(LINE)
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    path = os.path.join(out_dir, "entry.txt")
+    os.makedirs(os.path.dirname(path) or ".", exist_ok=True)
+    with open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(LINE + "\n")
+
+
+if __name__ == "__main__":
+    main()
